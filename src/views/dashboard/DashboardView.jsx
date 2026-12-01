@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
+import AIRecommendations from '@/components/airecommendations';
 import { ArrowDownRight, ArrowUpRight, Loader2, Sparkles, TrendingDown, TrendingUp, AlertTriangle } from 'lucide-react';
 import CategoryBreakdownChart from '@/components/charts/CategoryBreakdownChart';
 import TrendChart from '@/components/charts/TrendChart';
@@ -77,6 +78,7 @@ export default function DashboardView() {
           <p className="text-sm text-slate-400">
             Welcome back, <span className="font-semibold text-slate-200">{session?.user?.name || session?.user?.email}</span>. Here is your footprint.
           </p>
+
         </div>
 
         {/* Period Selector Tabs */}
@@ -96,7 +98,8 @@ export default function DashboardView() {
           ))}
         </div>
       </div>
-
+      {/* AI Sustainability Advisor */}
+<AIRecommendations/>
       {/* Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {/* Total Emissions Card */}
