@@ -1,7 +1,9 @@
 {
-  "name": "carbon-tracker",
-  "version": "0.1.0",
+  "name": "eco-track",
+  "version": "1.0.0",
+  "description": "EcoTrack is a carbon footprint tracker designed to record transport, energy, food, and shopping activities, calculate CO2e emissions, and track carbon reduction goals.",
   "private": true,
+  "author": "Harsh",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,18 +11,26 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@prisma/client": "^6.2.1",
+    "@tanstack/react-query": "^5.101.2",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "lucide-react": "^1.23.0",
     "next": "16.2.10",
+    "next-auth": "^4.24.14",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "recharts": "^3.9.2",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "prisma": "^6.2.1",
+    "tailwindcss": "^4"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
   }
 }

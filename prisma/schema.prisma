@@ -1,0 +1,56 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  passwordHash  String?
+  name          String?
+  region        String     @default("US") // ISO country/region code
+  createdAt     DateTime   @default(now())
+  activities    Activity[]
+  goals         Goal[]
+}
+
+model EmissionFactor {
+  id        String   @id @default(cuid())
+  category  String   // "transport" | "energy" | "food" | "shopping"
+  subtype   String   // "car_petrol", "electricity_grid", "beef", "flight_short_haul", etc.
+  region    String   // "US", "UK", "GLOBAL", etc.
+  unit      String   // "km", "kWh", "kg", "item"
+  factorKg  Float    // kg CO2e per unit
+  source    String   // e.g. "DEFRA 2024", "EPA 2023"
+  updatedAt DateTime @updatedAt
+}
+
+model Activity {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  category   String
+  subtype    String
+  quantity   Float
+  unit       String
+  co2eKg     Float
+  date       DateTime
+  notes      String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, date])
+}
+
+model Goal {
+  id                 String   @id @default(cuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id])
+  targetReductionPct Float
+  periodMonths       Int      @default(1)
+  startDate          DateTime
+  createdAt          DateTime @default(now())
+}
